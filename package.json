@@ -1,0 +1,25 @@
+{
+  "name": "reto-tecnico-front---idm",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "test": "cucumber-js src/features/**/*.feature --config cucumber.js",
+  "test:headed": "cucumber-js src/features/**/*.feature --config cucumber.js --world-parameters '{\"headless\": false}'",
+  "test:login": "cucumber-js src/features/**/*.feature --config cucumber.js --tags '@login'",
+  "test:purchase": "cucumber-js src/features/**/*.feature --config cucumber.js --tags '@purchase'",
+  "test:report": "cucumber-js src/features/**/*.feature --config cucumber.js && start reports/cucumber-report.html"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.8.1",
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.6.0",
+    "playwright": "^1.59.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
