@@ -8,8 +8,12 @@ export class InventoryPage {
     return await this.page.isVisible(InventoryLocators.inventoryContainer)
   }
 
-  async addBackpackToCart() {
-    await this.page.click(InventoryLocators.backpackAddToCartButton)
+  async addProductToCart(productName: string) {
+    const productId = productName
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+
+    await this.page.click(`#add-to-cart-${productId}`)
   }
 
   async openCart() {

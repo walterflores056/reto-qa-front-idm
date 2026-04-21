@@ -41,8 +41,8 @@ reto-qa-front
 │── reports
 │── src
 │   │── features
-│   │   │── login.feature
-│   │   └── purchase.feature
+│   │   │── HappyPath.feature
+│   │   └── UnhappyPath.feature
 │   │
 │   │── step-definitions
 │   │   │── loginSteps.ts
@@ -86,121 +86,84 @@ reto-qa-front
 
 ## Casos Automatizados
 
-### Login
+## Happy Path
+Login exitoso con usuarios válidos
+Agregar productos al carrito y validar productos en carrito
+Completar checkout exitosamente
 
-* Login exitoso con credenciales válidas
-* Login fallido con credenciales inválidas
-* Login fallido con usuario bloqueado
+## Unhappy Path
+Login con credenciales inválidas
+Login con usuario bloqueado
 
-### Purchase
-
-* Agregar producto al carrito
-* Visualizar producto agregado en el carrito
-* Completar checkout exitosamente
 
 ---
 
 ## Usuarios de Prueba
 
-```text
 Usuario estándar:
 standard_user / secret_sauce
 
+Usuario con problemas de UI:
+problem_user / secret_sauce
+
+Usuario con performance issues:
+performance_glitch_user / secret_sauce
+
 Usuario bloqueado:
 locked_out_user / secret_sauce
-```
 
 ---
 
 ## Configuración Inicial
 
-### 1. Clonar repositorio
-
-```bash
+1. Clonar repositorio
 git clone <url-del-repositorio>
-```
-
-### 2. Ingresar al proyecto
-
-```bash
 cd reto-qa-front
-```
-
-### 3. Instalar dependencias
-
-```bash
+2. Instalar dependencias
 npm install
-```
-
-### 4. Instalar navegadores de Playwright
-
-```bash
+3. Instalar navegadores de Playwright
 npx playwright install
-```
+4. Ejecución de Pruebas
 
----
-
-## Ejecución de Pruebas
-
-### Ejecutar todos los escenarios
-
-```bash
+#Ejecutar toda la suite
 npm test
-```
 
-### Ejecutar únicamente login
+#Ejecutar Happy Path
+npm test -- --tags "@HappyPath"
 
-```bash
-npm test -- --tags "@login"
-```
+#Ejecutar Unhappy Path
+npm test -- --tags "@UnhappyPath"
 
-### Ejecutar únicamente purchase
-
-```bash
-npm test -- --tags "@purchase"
-```
-
-### Ejecutar pruebas y abrir reporte
-
-```bash
+#Ejecutar con reporte
 npm run test:report
-```
 
----
 
-## Reportes
+Reportes
+Los reportes se generan en:
 
-Los reportes se generan automáticamente dentro de la carpeta:
+/reports
 
-```text
-reports
-```
-
-Archivos generados:
-
-```text
+#Archivos generados:
 cucumber-report.html
 cucumber-report.json
-```
 
-Para abrir el reporte manualmente:
-
-```bash
-start reports\cucumber-report.html
-```
+#Abrir reporte manualmente:
+start reports/cucumber-report.html
 
 ---
 
 ## Buenas Prácticas Implementadas
 
-* Uso de Page Object Model
-* Separación de locators y lógica
-* Reutilización de datos de prueba
-* Uso de constantes globales
-* Hooks Before, After, BeforeAll y AfterAll
-* Generación de reportes HTML y JSON
+* Arquitectura Page Object Model (POM)
+* Separación de responsabilidades por capas
+* BDD con Cucumber (Given / When / Then)
+* Organización por comportamiento (Happy / Unhappy Path)
+* Centralización de locators
+* Uso de DataTables y Scenario Outline
+* Hooks globales (Before / After / BeforeAll / AfterAll)
 * Código modular y escalable
-* Escenarios organizados por funcionalidad
+* Reutilización de componentes
+* Uso de buenas prácticas en automatización UI
 
 ---
 

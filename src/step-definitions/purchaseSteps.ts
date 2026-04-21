@@ -6,11 +6,20 @@ import { CartPage } from '../pages/CartPage'
 import { CheckoutPage } from '../pages/CheckoutPage'
 import { checkoutData } from '../support/test-data'
 import { SUCCESS_MESSAGE } from '../utils/constants'
+import { DataTable } from '@cucumber/cucumber'
 
-When('agrega el producto Sauce Labs Backpack al carrito', async function (this: CustomWorld) {
-  const inventoryPage = new InventoryPage(this.page)
-  await inventoryPage.addBackpackToCart()
-})
+When(
+  'agrega los siguientes productos al carrito',
+  async function (this: CustomWorld, dataTable: DataTable) {
+    const inventoryPage = new InventoryPage(this.page)
+
+    const products = dataTable.raw().slice(1).map(row => row[0])
+
+    for (const product of products) {
+      await inventoryPage.addProductToCart(product)
+    }
+  }
+)
 
 When('navega al carrito de compras', async function (this: CustomWorld) {
   const inventoryPage = new InventoryPage(this.page)
@@ -18,12 +27,16 @@ When('navega al carrito de compras', async function (this: CustomWorld) {
 })
 
 Then(
-  'debe visualizar el producto Sauce Labs Backpack en el carrito',
-  async function (this: CustomWorld) {
+  'debe visualizar los siguientes productos en el carrito',
+  async function (this: CustomWorld, dataTable: DataTable) {
     const cartPage = new CartPage(this.page)
-    const isVisible = await cartPage.isProductVisible('Sauce Labs Backpack')
 
-    expect(isVisible).toBeTruthy()
+    const products = dataTable.raw().slice(1).map(row => row[0])
+
+    for (const product of products) {
+      const isVisible = await cartPage.isProductVisible(product)
+      expect(isVisible).toBeTruthy()
+    }
   }
 )
 
